@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,500;1,700;1,800;1,900&display=swap');
+
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+    /* --- CONFIGURACIÓN DE IMAGEN DE FONDO --- */
+    background: #000; 
+    background-image: url('perfil-ingreso-tecnologias.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-attachment: fixed; 
+    /* ----------------------------------------- */
+
+    /* TIP: Si la imagen sigue sin aparecer, intenta limpiar la caché del navegador (Ctrl+Shift+R o Ctrl+F5) */
+    
+    /* Pequeño truco de depuración: si ves un borde rojo, el 'body' está cargando */
+    /* border: 5px solid red;  */
+}
+
+.lista {
+    position: relative;
+    max-width: 400px; 
+    padding: 20px;
+    /* Fondo semi-transparente para la lista */
+    background: rgba(0, 0, 0, 0.7); 
+    border-radius: 10px; 
+    /* Sombra que destaca */
+    box-shadow: 0 0 20px rgba(0, 255, 11, 0.5); 
+}
+
+.lista h2 {
+    position: relative;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.lista ul {
+    position: relative;
+    padding: 0;
+}
+
+.lista ul li {
+    position: relative;
+    left: 0;
+    color: #999;
+    list-style: none;
+    margin: 4px 0;
+    /* Variable para el color principal */
+    --main-color: #24ff0b; 
+    border-left: 2px solid var(--main-color);
+    transition: 0.5s;
+    cursor: pointer;
+    overflow: hidden; 
+}
+
+/* Pseudo-elemento que crea la barra de color */
+.lista ul li::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--main-color); 
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: 0.5s;
+    top: 0; 
+    left: 0; 
+    z-index: 0; 
+}
+
+/* Efecto al pasar el ratón: expande la barra */
+.lista ul li:hover::before {
+    transform: scaleX(1);
+}
+
+/* Efecto al pasar el ratón: desplaza el item */
+.lista ul li:hover {
+    left: 10px;
+    color: #111; 
+}
+
+/* Contenedor del texto (esencial para el z-index) */
+.lista ul li span { 
+    position: relative;
+    padding: 8px;
+    display: inline-block;
+    z-index: 1; /* Asegura que el texto esté visible sobre el ::before */
+    transition: 0.5s;    
+}
+
+/* Efecto al pasar el ratón: cambia el color del texto */
+.lista ul li:hover span {
+    color: #111;
+}
